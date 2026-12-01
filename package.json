@@ -1,0 +1,12 @@
+{
+  "name": "lab12-ai4teens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI4Teens landing page (ЛР 12: оптимізація)",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
