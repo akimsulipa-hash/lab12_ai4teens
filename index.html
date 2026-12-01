@@ -29,8 +29,8 @@
 
     <!-- Живий відео-фон (Закріплений на задньому плані) -->
     <div class="fixed inset-0 z-[-1] overflow-hidden bg-slate-900">
-        <video autoplay muted loop playsinline poster="assets/poster.jpg" aria-hidden="true" class="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto -translate-x-1/2 -translate-y-1/2 opacity-40 object-cover">
-            <source src="assets/video.mp4" type="video/mp4">
+        <video autoplay muted loop playsinline preload="none" aria-hidden="true" class="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto -translate-x-1/2 -translate-y-1/2 opacity-40 object-cover">
+            <source data-src="assets/video.mp4" type="video/mp4">
         </video>
         <!-- Напівпрозоре перекриття, щоб текст був читабельним -->
         <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm"></div>
@@ -497,5 +497,16 @@
     <script defer src="js/widget.js"></script>
     <script defer src="js/form-validation.js"></script>
     <script defer src="js/navigation.js"></script>
+    <script>
+        // Фонове відео підключаємо після події load, щоб не конкурувати з LCP (банер/заголовок)
+        window.addEventListener('load', function () {
+            var v = document.querySelector('video[aria-hidden="true"]');
+            if (!v) { return; }
+            var src = v.querySelector('source[data-src]');
+            if (src) { src.src = src.getAttribute('data-src'); v.load(); }
+            var p = v.play();
+            if (p && p.catch) { p.catch(function () {}); }
+        });
+    </script>
 </body>
 </html>
