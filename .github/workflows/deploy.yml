@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v4
+
+      - name: Встановити Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Встановити залежності
+        run: npm ci
+
+      - name: Зібрати Tailwind CSS
+        run: npm run build:css
+
+      - name: Перевірити наявність ключових файлів
+        run: |
+          test -s index.html
+          test -s css/tailwind.css
+          test -s js/script.js
+          test -s js/widget.js
+          test -s js/form-validation.js
+          test -s js/navigation.js
+
+      - name: Перевірити, що HTML містить опис і заголовок
+        run: |
+          grep -q '<meta name="description"' index.html
+          grep -q '<title>' index.html
